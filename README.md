@@ -73,3 +73,7 @@ Before you publish, check that your house file has no address, names or anything
 | `?trace=0.5` | Lay the floor-plan image named in the house file's `trace` field over the plan at 50 % opacity, to line walls up with it. |
 
 Options can be combined: `index.html?house=myflat&view=plan&debug=1&trace=0.4`.
+
+## License
+
+[MIT](LICENSE): free to use, copy, change and share, including in your own projects. Just keep the license notice.
