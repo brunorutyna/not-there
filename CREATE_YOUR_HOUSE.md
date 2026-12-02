@@ -160,12 +160,15 @@ presets: {
   e: { t: "Empty home", s: "Start from nothing", items: [] }
 },
 defaultPreset: "a",   // loaded on a first visit
+layoutVersion: 2,     // optional: bump it when you change the default layout, so returning visitors see the new one
 sets: [{ id: "balcony", group: "Balcony and garden", room: "Balcony", label: "Lounge set", items: [ … ] }]
 ```
 
 A set is a button in the furniture catalog (in the group with the same name) that replaces everything in `room` with its items.
 
-Furniture `type`s: `sofa`, `sofabed`, `armchair`, `pouf`, `coffee`, `side`, `corner`, `stump`, `trunk`, `tvbench`, `cabinet`, `divider`, `rug`, `lamp`, `plant`, `table`, `rtable`, `chair`, `bench`, `desk`, `ochair`, `ocab`, `shelf`, `wshelf`, `bed`, `hbed`, `wardrobe`, `rack`, `night`, `dresser`, `shoe`, `coat`, `bsofa`, `lounger`, `bctable`, `btable`, `bchair`, `walltable`, `planter`, `orug`. Turn `0` means the piece faces up the page, with its back at the bottom (a sofa at 0° looks at a TV above it); the round handle in Plan view is always on the front.
+Each entry can also be an object: `{ t: "sofa", n: "Sofa", x: 260, y: 190, r: 0, w: 210, d: 92, h: 80 }` (`h` = height, optional).
+
+Furniture `type`s: `sofa`, `sofa2v`, `sofabed`, `armchair`, `pouf`, `coffee`, `side`, `corner`, `stump`, `trunk`, `tvbench`, `cabinet`, `divider`, `rug`, `lamp`, `plant`, `table`, `rtable`, `chair`, `bench`, `desk`, `ochair`, `ocab`, `shelf`, `wshelf`, `bed`, `mbed`, `hbed`, `wardrobe`, `rack`, `night`, `dresser`, `shoe`, `coat`, `bsofa`, `lounger`, `bctable`, `btable`, `bchair`, `walltable`, `planter`, `orug`. Turn `0` means the piece faces up the page, with its back at the bottom (a sofa at 0° looks at a TV above it); the round handle in Plan view is always on the front.
 
 ## 4. A method that works
 

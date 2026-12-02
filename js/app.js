@@ -13,11 +13,12 @@
     return;
   }
   var PARAMS = new URLSearchParams(location.search);
-  var KEY = "notthere:" + (H.id || window.NOT_THERE_HOUSE_FILE || "house");
+  var KEY = "notthere:" + (H.id || window.NOT_THERE_HOUSE_FILE || "house") + (H.layoutVersion ? ":v" + H.layoutVersion : "");
 
   // ---------- furniture types and catalog ----------
   var TYPES = {
     sofa: { n: "Sofa", s: "sofa", w: 210, d: 92 },
+    sofa2v: { n: "Velvet 2-seat sofa", s: "sofa", w: 186, d: 102, seats: 2, hint: "Grey velvet 2-seat sofa, 186 × 102 cm, 82 cm high. Seat 41 cm high and 60 cm deep, rolled arms 57 cm high, carved wooden legs, six scatter cushions." },
     sofabed: { n: "Sofa bed", s: "sofa", w: 244, d: 91, hint: "3-seat sofa bed, 244 × 91 cm, 88 cm high. It pulls out forwards into a 150 × 188 cm bed, so whatever stands in front has to move when someone sleeps on it." },
     armchair: { n: "Armchair", s: "armchair", w: 72, d: 76 },
     coffee: { n: "Coffee table", s: "pill", w: 100, d: 55 },
@@ -35,6 +36,7 @@
     ochair: { n: "Office chair", s: "ochair", w: 60, d: 60, round: true },
     shelf: { n: "Shelf", s: "shelf", w: 80, d: 40 },
     bed: { n: "Bed 160", s: "bed", w: 165, d: 210 },
+    mbed: { n: "Metal bed 160", s: "bed", w: 168, d: 209, hint: "Light beige metal bed for a 160 × 200 mattress. Frame 162 wide, headboard 168 wide and 86 cm high, 209 cm long. 35 cm legs leave room for storage boxes underneath." },
     hbed: { n: "Bed with headboard", s: "bed", w: 167, d: 209, hint: "Bed frame for a 160 × 200 mattress: 167 × 209 cm outside, 106 cm tall padded headboard with a light strip, 20 cm legs. Check the headboard against window sills." },
     wardrobe: { n: "Wardrobe", s: "wardrobe", w: 100, d: 58 },
     night: { n: "Bedside table", s: "drawers", w: 40, d: 35 },
@@ -64,13 +66,13 @@
   }
   function hgt(it) { return it.h || defH(it); }
   var CATALOG = [
-    ["Sofas and seating", [["sofa", "Sofa 3-seat", 210, 92], ["sofabed"], ["sofa", "2-seat couch", 170, 88], ["sofa", "Small 2-seat couch", 145, 82], ["armchair"], ["pouf"]]],
+    ["Sofas and seating", [["sofa", "Sofa 3-seat", 210, 92], ["sofa2v"], ["sofabed"], ["sofa", "2-seat couch", 170, 88], ["sofa", "Small 2-seat couch", 145, 82], ["armchair"], ["pouf"]]],
     ["Tables and storage", [["coffee"], ["side"], ["corner"], ["stump"], ["trunk"], ["tvbench"], ["cabinet"]]],
     ["Room dividers", [["divider", "Divider shelf 120", 120, 40], ["divider", "Divider shelf 80", 80, 40], ["divider", "Divider shelf 160", 160, 40], ["divider", "Double-sided 120", 120, 60], ["divider", "Headboard wall 170", 170, 35]]],
     ["Living extras", [["rug"], ["lamp"], ["plant"]]],
     ["Dining", [["table"], ["table", "Dining table 180", 180, 90], ["rtable"], ["chair"], ["bench"]]],
     ["Work", [["desk"], ["desk", "Desk 120", 120, 60], ["ochair"], ["ocab", "Office cabinet low", 80, 45, 80], ["ocab", "Office cabinet", 80, 45, 120], ["ocab", "Office cabinet tall", 80, 45, 200], ["ocab", "Office cabinet wide", 120, 45, 120], ["shelf", "Shelf 120", 120, 35], ["shelf", "Shelf 80", 80, 35], ["shelf", "Small shelf 60", 60, 30], ["shelf", "Narrow shelf 40", 40, 30], ["wshelf", "Wall shelf over desk", 100, 20]]],
-    ["Bedroom", [["bed", "Bed 140", 145, 210], ["bed"], ["hbed"], ["bed", "Bed 180", 185, 210], ["wardrobe"], ["wardrobe", "Wardrobe 50", 50, 58], ["rack"], ["rack", "Clothes rack 150", 150, 45], ["night"], ["dresser"], ["wshelf"]]],
+    ["Bedroom", [["bed", "Bed 140", 145, 210], ["bed"], ["mbed"], ["hbed"], ["bed", "Bed 180", 185, 210], ["wardrobe"], ["wardrobe", "Wardrobe 50", 50, 58], ["rack"], ["rack", "Clothes rack 150", 150, 45], ["night"], ["dresser"], ["wshelf"]]],
     ["Hall", [["shoe"], ["coat"], ["rack", "Clothes rack", 100, 45]]],
     ["Balcony and garden", [["bsofa"], ["lounger"], ["bctable"], ["pouf", "Footstool", 45, 45], ["btable"], ["bchair"], ["walltable"], ["planter"], ["orug"]]]
   ];
@@ -124,6 +126,7 @@
   function r1(v) { return Math.round(v * 2) / 2; }
   function norm(a) { a = a % 360; return a < 0 ? a + 360 : a; }
   function fromSpec(sp) {
+    if (sp && !Array.isArray(sp)) { if (!TYPES[sp.t]) return null; var o = clone(sp); o.id = uid(); return o; }
     var T = TYPES[sp[0]];
     if (!T) return null;
     return { id: uid(), t: sp[0], n: sp[6] || (sp[4] && sp[0] === "bed" ? "Bed " + (sp[4] - 5) : T.n), w: sp[4] || T.w, d: sp[5] || (T.round ? (sp[4] || T.w) : T.d), x: sp[1], y: sp[2], r: sp[3] || 0 };
@@ -365,7 +368,7 @@
     var T = TYPES[it.t] || { s: "box" }, w = it.w, d = it.d, x = -w / 2, y = -d / 2, o = "";
     switch (T.s) {
       case "sofa":
-        var arm = Math.min(16, w * 0.09), bk = Math.min(20, d * 0.24), seats = w >= 180 ? 3 : 2, sw = (w - 2 * arm) / seats;
+        var arm = Math.min(16, w * 0.09), bk = Math.min(20, d * 0.24), seats = T.seats || (w >= 180 ? 3 : 2), sw = (w - 2 * arm) / seats;
         o = R(x, y, w, d, "fu", 8) + L(x + arm, y + 3, x + arm, -y - 3) + L(-x - arm, y + 3, -x - arm, -y - 3) + R(x + arm + 2, -y - bk, w - 2 * arm - 4, bk - 4, "fd", 4);
         for (var i = 1; i < seats; i++) o += L(x + arm + i * sw, y + 6, x + arm + i * sw, -y - bk - 2);
         return o;
@@ -956,6 +959,7 @@
       M.rug = std("#D8CDBB", { roughness: 1 }); M.orug = std("#A7B19F", { roughness: 1 });
       M.leather = std("#6B4A2F", { roughness: 0.6 }); M.leatherDark = std("#4A321F", { roughness: 0.6 });
       M.choc = std("#5A4334", { roughness: 1 }); M.choc2 = std("#6A4F3D", { roughness: 1 }); M.darkWood = std("#4B3427", { roughness: 0.5 });
+      M.velvet = std("#8B8C8B", { roughness: 0.8 }); M.velvet2 = std("#9E9E9B", { roughness: 0.8 }); M.beigeMetal = std("#D8CAB3", { roughness: 0.45, metalness: 0.3 });
       M.led = new T3.MeshStandardMaterial({ color: col("#FFE6BD"), emissive: col("#FFC774"), emissiveIntensity: 0.9 });
       M.wood = std("#9C7A55", { roughness: 0.9 }); M.woodLight = std("#C9AB82", { roughness: 0.9 });
       M.pot = std("#B8653F", { roughness: 0.9 }); M.planter = std("#E7E5DF", { roughness: 0.8 });
@@ -1114,6 +1118,31 @@
       var g = new T3.Group(), T = TYPES[it.t] || { s: "box" }, w = it.w / 100, d = it.d / 100, r = rng(it.id), m;
       switch (T.s) {
         case "sofa": case "armchair": {
+          if (it.t === "sofa2v") {
+            var eArm = 0.175, eBk = 0.2, ecw = (w - 2 * eArm) / 2;
+            [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (s4) {
+              var lx = s4[0] * (w / 2 - 0.09), lz = s4[1] * (d / 2 - 0.09);
+              cy(g, 0.03, 0.017, 0.115, lx, 0, lz, M.walnut, 12); sp(g, 0.033, lx, 0.075, lz, M.walnut);
+            });
+            bx(g, w - 0.04, 0.09, d - 0.04, 0, 0.105, 0, M.velvet);
+            bx(g, w - 2 * eArm + 0.02, 0.57, eBk, 0, 0.19, d / 2 - eBk / 2, M.velvet);
+            m = cy(g, 0.07, 0.07, w - 2 * eArm + 0.02, 0, 0, d / 2 - eBk / 2, M.velvet, 18); m.rotation.z = Math.PI / 2; m.position.y = 0.75;
+            [-1, 1].forEach(function (s5) {
+              var ax = s5 * (w / 2 - eArm / 2);
+              bx(g, eArm, 0.29, d - 0.04, ax, 0.19, 0, M.velvet);
+              var am = cy(g, 0.095, 0.095, d - 0.02, ax + s5 * 0.02, 0, 0, M.velvet, 18); am.rotation.x = Math.PI / 2; am.position.y = 0.475;
+            });
+            for (var ei = 0; ei < 2; ei++) {
+              var ex = -w / 2 + eArm + ecw * (ei + 0.5);
+              bx(g, ecw - 0.015, 0.22, d - eBk - 0.03, ex, 0.19, -eBk / 2 - 0.005, M.velvet2);
+              m = bx(g, ecw - 0.03, 0.4, 0.17, ex, 0.4, d / 2 - eBk - 0.1, M.velvet2); m.rotation.x = 0.13;
+            }
+            [-1, 1].forEach(function (s6) {
+              m = bx(g, 0.42, 0.42, 0.12, s6 * (w / 2 - eArm - 0.25), 0.43, d / 2 - eBk - 0.25, M.velvet); m.rotation.x = 0.2; m.rotation.z = s6 * 0.12;
+              m = bx(g, 0.36, 0.36, 0.11, s6 * (w / 2 - eArm - 0.42), 0.42, d / 2 - eBk - 0.33, M.velvet2); m.rotation.x = 0.15; m.rotation.z = -s6 * 0.08;
+            });
+            break;
+          }
           var isSb = it.t === "sofabed";
           var fab = isSb ? M.choc : it.t === "bsofa" ? M.outdoor : it.t === "lounger" ? M.rattan : T.s === "armchair" ? M.rust : M.fabric;
           var fab2 = isSb ? M.choc2 : it.t === "bsofa" ? M.outdoor2 : it.t === "lounger" ? M.fabric2 : T.s === "armchair" ? M.rust2 : M.fabric2;
@@ -1124,7 +1153,7 @@
           for (var i = 0; i < n; i++) bx(g, cw - 0.012, 0.12, d - bk - 0.02, -w / 2 + arm + cw * (i + 0.5), seatT, -bk / 2, fab2);
           bx(g, w - 2 * arm, backT - seatT, bk, 0, seatT, d / 2 - bk / 2, fab);
           bx(g, arm, armT - seatT, d, -w / 2 + arm / 2, seatT, 0, fab); bx(g, arm, armT - seatT, d, w / 2 - arm / 2, seatT, 0, fab);
-          if (isSb) for (var bi2 = 0; bi2 < n; bi2++) { m = bx(g, cw - 0.03, 0.38, 0.1, -w / 2 + arm + cw * (bi2 + 0.5), seatT + 0.13, d / 2 - bk - 0.04, fab2); m.rotation.x = -0.12; }
+          if (isSb) for (var bi2 = 0; bi2 < n; bi2++) { m = bx(g, cw - 0.03, 0.38, 0.1, -w / 2 + arm + cw * (bi2 + 0.5), seatT + 0.13, d / 2 - bk - 0.04, fab2); m.rotation.x = 0.12; }
           break;
         }
         case "pill": {
@@ -1203,18 +1232,29 @@
           break;
         }
         case "bed": {
-          var isHb = it.t === "hbed";
-          if (isHb) {
+          var isHb = it.t === "hbed", isMb = it.t === "mbed", mTop = isMb ? 0.57 : 0.5;
+          if (isMb) {
+            var fw = w - 0.06;
+            [[-1, -1], [1, -1], [1, 1], [-1, 1], [-1, 0], [1, 0], [0, 0]].forEach(function (s7) { bx(g, 0.035, 0.3, 0.035, s7[0] * (fw / 2 - 0.03), 0, s7[1] * (d / 2 - 0.07), M.beigeMetal); });
+            bx(g, 0.04, 0.06, d - 0.05, -fw / 2 + 0.02, 0.29, -0.025, M.beigeMetal); bx(g, 0.04, 0.06, d - 0.05, fw / 2 - 0.02, 0.29, -0.025, M.beigeMetal);
+            bx(g, fw, 0.06, 0.04, 0, 0.29, -d / 2 + 0.02, M.beigeMetal);
+            bx(g, fw - 0.08, 0.02, d - 0.1, 0, 0.32, -0.03, M.oakLight);
+            bx(g, 1.6, 0.23, d - 0.1, 0, 0.34, -0.03, M.pillow);
+          } else if (isHb) {
             legs(g, w, d, 0.2, 0.1, M.darkWood, 0.05);
             bx(g, w, 0.14, d - 0.04, 0, 0.2, -0.02, M.darkWood); bx(g, w - 0.07, 0.2, d - 0.1, 0, 0.28, -0.02, M.pillow);
           } else {
             legs(g, w, d, 0.06, 0.06, M.oak, 0.05);
             bx(g, w, 0.22, d, 0, 0.06, 0, M.oak); bx(g, w - 0.05, 0.22, d - 0.08, 0, 0.28, 0.02, M.pillow);
           }
-          bx(g, w - 0.01, 0.07, d * 0.64, 0, 0.47, -d / 2 + d * 0.32, M.duvet);
-          bx(g, w * 0.55, 0.02, d * 0.66, w * 0.22, 0.54, -d / 2 + d * 0.33, M.rust2);
-          bx(g, w / 2 - 0.12, 0.12, 0.38, -w / 4, 0.5, d / 2 - 0.3, M.pillow); bx(g, w / 2 - 0.12, 0.12, 0.38, w / 4, 0.5, d / 2 - 0.3, M.pillow);
-          if (isHb) {
+          var bw2 = isMb ? 1.6 : w;
+          bx(g, bw2 - 0.01, 0.07, d * 0.64, 0, mTop - 0.03, -d / 2 + d * 0.32, M.duvet);
+          bx(g, bw2 * 0.55, 0.02, d * 0.66, bw2 * 0.22, mTop + 0.04, -d / 2 + d * 0.33, M.rust2);
+          bx(g, bw2 / 2 - 0.12, 0.12, 0.38, -bw2 / 4, mTop, d / 2 - 0.3, M.pillow); bx(g, bw2 / 2 - 0.12, 0.12, 0.38, bw2 / 4, mTop, d / 2 - 0.3, M.pillow);
+          if (isMb) {
+            bx(g, 0.04, 0.86, 0.04, -w / 2 + 0.02, 0, d / 2 - 0.02, M.beigeMetal); bx(g, 0.04, 0.86, 0.04, w / 2 - 0.02, 0, d / 2 - 0.02, M.beigeMetal);
+            bx(g, w - 0.08, 0.44, 0.03, 0, 0.38, d / 2 - 0.02, M.beigeMetal); bx(g, w, 0.04, 0.05, 0, 0.82, d / 2 - 0.025, M.beigeMetal);
+          } else if (isHb) {
             bx(g, w, 1.06, 0.07, 0, 0, d / 2 - 0.035, M.darkWood);
             bx(g, w - 0.14, 0.42, 0.012, 0, 0.55, d / 2 - 0.075, M.leatherDark);
             bx(g, w - 0.3, 0.012, 0.012, 0, 1.0, d / 2 - 0.076, M.led, true);
