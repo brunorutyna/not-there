@@ -859,7 +859,7 @@
     var SPAN = Math.max(BOUNDS[2] - BOUNDS[0], BOUNDS[3] - BOUNDS[1]) / 100;
     var T3 = null, loading = false, ready = false;
     var renderer, scene, camera, furn, ceilings = [], raf = 0, lastT = 0, sig = "", solid = [];
-    var mode = "dollhouse", room = -1;
+    var mode = "walk", room = 0;
     var cam = { x: VIEWS[0] ? VIEWS[0].x : CX, y: VIEWS[0] ? VIEWS[0].y : CY, h: 160, a: VIEWS[0] ? VIEWS[0].a : 0, p: -6 };
     var orb = { tx: CX, ty: CY, az: 225, el: 58, dist: Math.max(6, SPAN * 1.2) };
     var keys = {}, joy = { x: 0, y: 0, id: null }, look = null, pinchD = null, pinchM = null, touchPts = {};

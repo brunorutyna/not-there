@@ -10,7 +10,7 @@ The live site opens on an example apartment, so you can try everything at once. 
 
 ## Features
 
-- **3D view** with two modes: *Dollhouse* (turn, zoom and slide around the whole home) and *Walk* (WASD/arrow keys or an on-screen joystick on phones).
+- **3D view** with two modes: *Walk* (the default: stand inside at eye height, WASD/arrow keys or an on-screen joystick on phones) and *Dollhouse* (turn, zoom and slide around the whole home).
 - **Plan view** to move, turn, resize, duplicate and remove furniture, with distances to walls shown live and snapping to a 5 cm grid and to walls.
 - **Checks** that flag furniture in walls, kitchen units, door swings and doorways, or overlapping other pieces.
 - **About 60 furniture types** (sofas, beds, wardrobes, desks, shelves, room dividers, balcony furniture…), each with editable width, depth and height.
