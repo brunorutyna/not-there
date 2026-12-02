@@ -160,7 +160,7 @@ window.NOT_THERE_HOUSE = {
       home: { t: "As furnished now", s: "Velvet sofa, metal bed", items: [
         {d: 170, n: "Rug", r: 0, t: "rug", w: 240, x: 260, y: 140},
         {d: 40, n: "TV bench", r: 180, t: "tvbench", w: 160, x: 260, y: 20},
-        {d: 55, n: "Coffee table", r: 0, t: "coffee", w: 100, x: 270, y: 95},
+        {d: 55, n: "Coffee table", r: 0, t: "coffee", w: 100, x: 270, y: 87.5},
         {d: 40, n: "Cabinet", r: 0, t: "cabinet", w: 140, x: 365, y: 458.5},
         {d: 30, n: "Floor lamp", r: 0, t: "lamp", w: 30, x: 30, y: 245},
         {d: 48, n: "Plant", r: 0, t: "plant", w: 48, x: 58, y: 190},
@@ -171,9 +171,9 @@ window.NOT_THERE_HOUSE = {
         {d: 70, n: "Desk", r: 0, t: "desk", w: 140, x: 380, y: 599.5},
         {d: 60, n: "Office chair", r: 0, t: "ochair", w: 60, x: 385, y: 746.5},
         {d: 60, n: "Office chair", r: 180, t: "ochair", w: 60, x: 380, y: 519.5},
-        {d: 209, n: "Metal bed 160", r: 270, t: "mbed", w: 168, x: 785.5, y: 652.5},
+        {d: 209, n: "Metal bed 160", r: 270, t: "mbed", w: 168, x: 785.5, y: 655},
         {d: 25, n: "Shoe cabinet", r: 90, t: "shoe", w: 100, x: 473.5, y: 430},
-        {d: 45, n: "Clothes rack", r: 270, t: "rack", w: 100, x: 483, y: 610},
+        {d: 45, n: "Clothes rack", r: 270, t: "rack", w: 100, x: 480, y: 619.5},
         {d: 102, n: "Velvet 2-seat sofa", r: 0, t: "sofa2v", w: 186, x: 265, y: 191},
         {d: 45, n: "Trunk", r: 0, t: "trunk", w: 120, x: 85, y: 456},
         {d: 80, n: "Dining table", r: 0, t: "table", w: 140, x: 85, y: 384.5},
@@ -183,9 +183,9 @@ window.NOT_THERE_HOUSE = {
         {d: 45, n: "Footstool", r: 0, t: "pouf", w: 45, x: -75, y: 600},
         {d: 70, n: "Lounge chair", r: 180, t: "lounger", w: 65, x: -105, y: 524.5},
         {d: 25, n: "Planter box", r: 270, t: "planter", w: 80, x: 26, y: 665},
-        {d: 35, n: "Bedside table", r: 270, t: "night", w: 40, x: 870, y: 756.5},
+        {d: 35, n: "Bedside table", r: 270, t: "night", w: 40, x: 870, y: 760},
         {d: 35, n: "Bedside table", r: 270, t: "night", w: 40, x: 870, y: 548.5},
-        {d: 58, n: "Wardrobe", r: 90, t: "wardrobe", w: 100, x: 489.5, y: 719.5},
+        {d: 58, n: "Wardrobe", r: 90, t: "wardrobe", w: 100, x: 485, y: 720},
         {d: 45, n: "Trunk", r: 270, t: "trunk", w: 160, x: 657, y: 655}
       ] },
       a: { t: "A · Sofa in the middle", s: "Office in the small room", items: [["rug", 260, 150, 0], ["tvbench", 260, 20, 180], ["coffee", 260, 127.5, 0], ["sofa", 260, 236, 0], ["cabinet", 260, 304, 180], ["armchair", 395, 120, 290], ["lamp", 435, 195, 0], ["plant", 58, 190, 0, 48, 48], ["plant", 120, 160, 0, 26, 26]].concat(DINING, OFFICE, BEDROOM) },
@@ -196,5 +196,5 @@ window.NOT_THERE_HOUSE = {
   })(),
   defaultPreset: "home",
   // Bump this when you change the default layout, so returning visitors see the new one.
-  layoutVersion: 2
+  layoutVersion: 3
 };
