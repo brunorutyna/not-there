@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to use · Not There</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<style>
+  html, body { height: auto; }
+  .page { max-width: 720px; margin: 0 auto; padding: 28px 20px 60px; }
+  .page h1 { font: 750 2.1rem/1.1 var(--font-display); margin: 0 0 6px; letter-spacing: -0.01em; }
+  .page h1 span { color: var(--accent); }
+  .page .lead { font-size: 1.12rem; color: var(--muted); margin: 0 0 22px; }
+  .page h2 { font: 700 1.2rem var(--font-display); margin: 30px 0 8px; }
+  .page p, .page li { font-size: 1rem; }
+  .page ol, .page ul { padding-left: 22px; display: grid; gap: 6px; }
+  .page kbd { font: 500 0.82rem var(--font-mono); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; background: var(--surface); }
+  .cta { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+  .cta a.btn { font-size: 0.95rem; padding: 9px 14px; }
+  .cta a.btn.primary { color: var(--bg); }
+  .box { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 14px 16px; }
+  table.nav { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  table.nav th, table.nav td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.nav th { font: 500 0.75rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1><span>Not There</span>: how to use it</h1>
+  <p class="lead">Plan where your furniture goes, and where it shouldn't, before you carry a single box.</p>
+  <div class="cta">
+    <a class="btn primary" href="index.html">Open the planner</a>
+    <a class="btn gh" href="https://github.com/brunorutyna/not-there" target="_blank" rel="noopener">Make one for your own home (GitHub)</a>
+  </div>
+
+  <h2>What it's for</h2>
+  <p>Not There turns a floor plan into a home you can walk through. You drag real-size furniture around a plan drawn to the centimetre, and it tells you straight away when something hits a wall, blocks a door, or sits in the swing of a door. Then you look at the result in 3D, from above or standing inside the room at eye height.</p>
+  <p>The home you see first is an example apartment, so you can try everything right away. Play with it freely: your changes stay only in your own browser, and nobody else sees them.</p>
+
+  <h2>The basics</h2>
+  <ol>
+    <li><b>Look around in 3D.</b> The planner opens in 3D. Use the room buttons at the top to jump into a room, or switch between <b>Dollhouse</b> (from above) and <b>Walk</b> (inside, at eye height).</li>
+    <li><b>Switch to Plan to move things.</b> Press <b>Plan</b> at the top. Drag a piece to move it, drag its round handle to turn it. When a piece is selected, the plan shows how many centimetres are free to each wall and to the next piece.</li>
+    <li><b>Add and remove furniture.</b> Pick anything under <b>Add furniture</b> in the side panel. Select a piece to change its name, width, depth and height, turn it, duplicate it or remove it.</li>
+    <li><b>Read the checks.</b> The <b>Checks</b> list flags pieces in red when they run into walls, kitchen units or each other, and in amber when they block a door or a doorway. Tap a check to select that piece.</li>
+    <li><b>Try different layouts.</b> <b>Start from</b> loads ready-made layouts. <b>Saved versions</b> keeps copies of your own ideas so you can compare them. <b>Undo</b> brings back anything.</li>
+  </ol>
+
+  <h2>Moving around in 3D</h2>
+  <div class="box">
+    <table class="nav">
+      <tr><th></th><th>Mouse and keyboard</th><th>Phone or tablet</th></tr>
+      <tr><td colspan="3"><b>Dollhouse</b>: the whole home from above</td></tr>
+      <tr><td>Turn the home</td><td>Drag</td><td>Drag with one finger</td></tr>
+      <tr><td>Zoom</td><td>Mouse wheel</td><td>Pinch</td></tr>
+      <tr><td>Slide sideways</td><td>Right-drag, or <kbd>Shift</kbd> + drag</td><td>Drag with two fingers</td></tr>
+      <tr><td colspan="3"><b>Walk</b>: inside, at eye height</td></tr>
+      <tr><td>Look around</td><td>Drag</td><td>Drag with one finger</td></tr>
+      <tr><td>Walk</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrow keys, <kbd>Shift</kbd> to go faster</td><td>The round joystick, bottom left</td></tr>
+      <tr><td>Turn</td><td><kbd>Q</kbd> and <kbd>E</kbd>, or drag</td><td>Drag</td></tr>
+      <tr><td>Jump to a room</td><td colspan="2">The room buttons at the top of the 3D view</td></tr>
+    </table>
+  </div>
+  <p>You can open these tips any time with <b>How to move</b> in the 3D view.</p>
+
+  <h2>Keyboard shortcuts in Plan</h2>
+  <ul>
+    <li><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> move the selected piece 1 cm (10 cm with <kbd>Shift</kbd>)</li>
+    <li><kbd>R</kbd> turns it 90°, <kbd>Q</kbd> and <kbd>E</kbd> turn it 15°</li>
+    <li><kbd>Ctrl</kbd> + <kbd>D</kbd> duplicates, <kbd>Delete</kbd> removes, <kbd>Ctrl</kbd> + <kbd>Z</kbd> undoes, <kbd>Esc</kbd> deselects</li>
+    <li><b>Snap</b> (top bar) lines pieces up on a 5 cm grid and pulls them against walls; turn it off for free placement</li>
+  </ul>
+
+  <h2>Your data</h2>
+  <p>There is no account and no server. Your layouts are saved in this browser only (clearing your browser data removes them). Opening the planner on another device starts from the example again.</p>
+
+  <h2>Plan your own home</h2>
+  <p>The code is free on GitHub. Each home is one small data file: the walls, doors, windows and built-in kitchen of a floor plan, measured in centimetres. The repository has step-by-step instructions for doing this by hand, or for handing your floor plan to an AI coding assistant and letting it write the file for you.</p>
+  <div class="cta">
+    <a class="btn gh" href="https://github.com/brunorutyna/not-there" target="_blank" rel="noopener">github.com/brunorutyna/not-there</a>
+    <a class="btn" href="index.html">Back to the planner</a>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Not There · plan where your furniture goes</title>
+<meta name="description" content="Plan your home in 3D: where to put furniture, and where not to put it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<script>
+  // Which house to show. Change DEFAULT_HOUSE after you add your own file in houses/,
+  // or open the page with ?house=<file name without .js>.
+  var DEFAULT_HOUSE = "example";
+  (function () {
+    var q = new URLSearchParams(location.search).get("house");
+    var name = q && /^[a-z0-9_-]+$/i.test(q) ? q : DEFAULT_HOUSE;
+    window.NOT_THERE_HOUSE_FILE = name;
+    document.write('<script src="houses/' + name + '.js"><\/script>');
+  })();
+</script>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <h1><span class="logo">Not There</span> <span class="hname" id="hname"></span></h1>
+      <p id="hsub"></p>
+    </div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="View"><button class="btn" id="v3d" type="button" aria-pressed="true">3D</button><button class="btn" id="v2d" type="button" aria-pressed="false">Plan</button></div>
+      <button class="btn" id="undo" type="button" title="Undo (Ctrl+Z)" disabled>Undo</button>
+      <button class="btn" id="redo" type="button" title="Redo (Ctrl+Shift+Z)" disabled>Redo</button>
+      <button class="btn" id="snap" type="button" aria-pressed="true" title="Snap to a 5 cm grid and to walls">Snap</button>
+      <button class="btn" id="labels" type="button" aria-pressed="true" title="Show furniture names on the plan">Names</button>
+      <span class="status" id="status" data-s="local">Saved in this browser</span>
+      <a class="btn link" href="about.html">How to use</a>
+      <a class="btn link gh" href="https://github.com/brunorutyna/not-there" target="_blank" rel="noopener" title="Get the code and make your own home">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>Make your own</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="main">
+    <div class="stage" id="stage">
+      <svg id="canvas" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Floor plan. Drag furniture to move it.">
+        <defs>
+          <pattern id="grid50" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0 L0 0 0 50" class="gridl"/></pattern>
+          <clipPath id="floorclip"></clipPath>
+        </defs>
+        <g id="building"></g>
+        <rect id="gridrect" fill="url(#grid50)" clip-path="url(#floorclip)" pointer-events="none"/>
+        <g id="rugs"></g>
+        <g id="pieces"></g>
+        <g id="overlay" class="ov"></g>
+        <g id="trace" pointer-events="none"></g>
+      </svg>
+      <div class="zoom" role="group" aria-label="Zoom">
+        <button class="btn" id="zout" type="button" aria-label="Zoom out">−</button>
+        <button class="btn" id="zfit" type="button">Fit</button>
+        <button class="btn" id="zin" type="button" aria-label="Zoom in">+</button>
+      </div>
+      <p class="hint" id="hint">Drag a piece to move it. Drag its round handle to turn it. Drag empty floor to pan; pinch or Ctrl+scroll to zoom.</p>
+      <p class="coords" id="coords" hidden></p>
+
+      <div class="three" id="three" hidden>
+        <div class="three-canvas" id="three-canvas"></div>
+        <div class="t-top">
+          <div class="seg" role="group" aria-label="3D mode"><button class="btn" type="button" data-mode="dollhouse" aria-pressed="true">Dollhouse</button><button class="btn" type="button" data-mode="walk" aria-pressed="false">Walk</button></div>
+          <div class="t-rooms" id="t-rooms" role="group" aria-label="Go to a room"></div>
+          <button class="btn t-helpbtn" id="t-helpbtn" type="button" aria-expanded="false" aria-controls="t-help">How to move</button>
+        </div>
+        <div class="t-help" id="t-help" hidden role="dialog" aria-label="How to move in 3D">
+          <div class="t-help-head"><b>Moving around in 3D</b><button class="btn" type="button" id="t-helpclose" aria-label="Close">✕</button></div>
+          <div class="t-help-cols">
+            <section>
+              <h3>Dollhouse <span>· see the whole home from above</span></h3>
+              <ul>
+                <li><b>Turn the home:</b> drag with the mouse or one finger</li>
+                <li><b>Zoom:</b> mouse wheel, or pinch with two fingers</li>
+                <li><b>Slide sideways:</b> right-drag, Shift + drag, or drag with two fingers</li>
+                <li><b>Jump to a room:</b> tap a room button at the top</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Walk <span>· stand inside at eye height</span></h3>
+              <ul>
+                <li><b>Look around:</b> drag with the mouse or one finger</li>
+                <li><b>Walk:</b> W A S D or the arrow keys; on a phone, the round joystick</li>
+                <li><b>Turn:</b> Q and E · <b>Walk faster:</b> hold Shift</li>
+                <li><b>Step forward/back:</b> mouse wheel</li>
+              </ul>
+            </section>
+          </div>
+          <p class="t-help-foot">To move furniture, switch to <b>Plan</b> at the top. Every change shows up in 3D straight away.</p>
+        </div>
+        <div class="joy" id="joy" hidden><div class="knob"></div></div>
+        <p class="t-hint" id="t-hint"></p>
+        <div class="t-load" id="t-load" hidden>Loading 3D…</div>
+      </div>
+      <div class="toast" id="toast" hidden></div>
+    </div>
+
+    <aside class="panel" aria-label="Tools">
+      <section id="selsec" aria-live="polite">
+        <h2>Selected</h2>
+        <p class="muted small" id="nosel">Switch to <b>Plan</b> and tap a piece of furniture to select it. Its distances to walls and other pieces show on the plan.</p>
+        <div class="selcard" id="selcard" hidden>
+          <div class="field"><label for="f-name">Name</label><input id="f-name" type="text" maxlength="40"></div>
+          <div class="grid3">
+            <div class="field"><label for="f-w" id="l-w">Width, cm</label><input id="f-w" type="number" min="5" max="600" step="1" inputmode="numeric"></div>
+            <div class="field" id="fd-wrap"><label for="f-d">Depth, cm</label><input id="f-d" type="number" min="5" max="600" step="1" inputmode="numeric"></div>
+            <div class="field" id="fh-wrap"><label for="f-h">Height, cm</label><input id="f-h" type="number" min="20" max="250" step="1" inputmode="numeric"></div>
+          </div>
+          <div class="row">
+            <button class="btn" type="button" data-rot="-90">↺ 90°</button>
+            <button class="btn" type="button" data-rot="-15">↺ 15°</button>
+            <button class="btn" type="button" data-rot="15">↻ 15°</button>
+            <button class="btn" type="button" data-rot="90">↻ 90°</button>
+            <span class="angle" id="angle">0°</span>
+          </div>
+          <p class="small muted" id="selhint" hidden></p>
+          <div class="row">
+            <button class="btn" type="button" id="dup">Duplicate</button>
+            <button class="btn danger" type="button" id="del">Remove</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Checks <span id="ccount"></span></h2>
+        <div id="checks"></div>
+      </section>
+
+      <section>
+        <h2>Add furniture</h2>
+        <div id="catalog" class="cat"></div>
+      </section>
+
+      <section>
+        <h2>Start from</h2>
+        <div class="presets" id="presets"></div>
+        <p class="muted small">Loading a layout replaces what's on the plan. Undo brings it back.</p>
+      </section>
+
+      <section>
+        <h2>Saved versions</h2>
+        <form class="row" id="saveform">
+          <div class="field" style="flex:1 1 140px"><label for="f-save">Name this version</label><input id="f-save" type="text" maxlength="40" placeholder="e.g. Sofa by window"></div>
+          <button class="btn primary" type="submit" style="align-self:end">Save copy</button>
+        </form>
+        <ul class="saved" id="saved"></ul>
+        <p class="muted small">Everything stays in this browser. Nothing is sent anywhere.</p>
+      </section>
+
+      <section>
+        <h2>In this plan <span id="icount"></span></h2>
+        <ul class="inv" id="inv"></ul>
+      </section>
+
+      <details class="more">
+        <summary>Keyboard (Plan view)</summary>
+        <div class="keys">
+          <span><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> move 1 cm, with <kbd>Shift</kbd> 10 cm</span>
+          <span><kbd>R</kbd> turn 90°, <kbd>Q</kbd> <kbd>E</kbd> turn 15°</span>
+          <span><kbd>Ctrl</kbd>+<kbd>D</kbd> duplicate, <kbd>Delete</kbd> remove</span>
+          <span><kbd>Ctrl</kbd>+<kbd>Z</kbd> undo, <kbd>Esc</kbd> deselect</span>
+        </div>
+      </details>
+
+      <p class="foot small muted">Not There is free and open source. <a href="about.html">How to use it</a> · <a href="https://github.com/brunorutyna/not-there" target="_blank" rel="noopener">Get the code and plan your own home</a></p>
+    </aside>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

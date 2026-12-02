@@ -1,0 +1,6 @@
+# Your own floor plans and photos stay on your computer.
+# Remove this line (or use `git add -f`) if you do want to publish them.
+plans/
+
+.DS_Store
+node_modules/
